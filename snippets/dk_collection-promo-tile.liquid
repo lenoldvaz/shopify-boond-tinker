@@ -1,0 +1,43 @@
+{% comment %}
+  Added by DK on 2026-12-12: markup for the DK Collection Promo Tile, moved out of
+  blocks/dk_collection-promo-tile.liquid so sections/main-collection.liquid can render
+  it with {% render %}. content_for 'block' only accepts fixed text for type/id, and
+  passing variables made theme .zip uploads fail with "Liquid templates that can't be parsed".
+
+  @param {block} block - the dk_collection-promo-tile block whose settings to render
+{% endcomment %}
+
+{%- liquid
+  assign block_settings = block.settings
+-%}
+
+<a
+  href="{{ block_settings.link | default: '#' }}"
+  class="dk-promo-tile spacing-style {% if block_settings.inherit_color_scheme == false %}color-{{ block_settings.color_scheme }}{% endif %}"
+  style="{% render 'spacing-style', settings: block_settings %}"
+  {{ block.shopify_attributes }}
+>
+  <div class="dk-promo-tile__media">
+    {%- if block_settings.image != blank -%}
+      {{
+        block_settings.image
+        | image_url: width: 600
+        | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 25vw, 50vw', widths: '300, 450, 600'
+      }}
+    {%- endif -%}
+    {%- if block_settings.badge_text != blank -%}
+      <span class="dk-promo-tile__badge">{{ block_settings.badge_text }}</span>
+    {%- endif -%}
+  </div>
+  <div class="dk-promo-tile__content">
+    {%- if block_settings.heading != blank -%}
+      <p class="dk-promo-tile__heading">{{ block_settings.heading }}</p>
+    {%- endif -%}
+    {%- if block_settings.subheading != blank -%}
+      <p class="dk-promo-tile__subheading">{{ block_settings.subheading }}</p>
+    {%- endif -%}
+    {%- if block_settings.button_text != blank -%}
+      <span class="dk-promo-tile__button button">{{ block_settings.button_text }}</span>
+    {%- endif -%}
+  </div>
+</a>

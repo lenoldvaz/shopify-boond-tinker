@@ -1,10 +1,17 @@
 <div class="sales-points">
   {% for i in (1..5) %}
-    {% assign bullet_text = block.settings["bullet_text_" | append: i] %}
-    {% assign bullet_icon = block.settings["bullet_icon_" | append: i] %}
-    {% assign bullet_svg = block.settings["bullet_svg_" | append: i] %}
-    {% assign bullet_text_color = block.settings["bullet_text_color_" | append: i] %}
-    {% assign bullet_metafield = product.metafields.custom["product_bullets_" | append: i] | default: product.metafields.custom["product_bullet_" | append: i] %}
+    {% comment %} Updated by DK on 2026-12-12: build setting/metafield keys in separate assigns first. Filters inside [] brackets only work in Shopify's lenient parser and made theme .zip uploads fail with "Liquid templates that can't be parsed". {% endcomment %}
+    {% assign text_key = 'bullet_text_' | append: i %}
+    {% assign icon_key = 'bullet_icon_' | append: i %}
+    {% assign svg_key = 'bullet_svg_' | append: i %}
+    {% assign color_key = 'bullet_text_color_' | append: i %}
+    {% assign mf_key = 'product_bullets_' | append: i %}
+    {% assign mf_key_alt = 'product_bullet_' | append: i %}
+    {% assign bullet_text = block.settings[text_key] %}
+    {% assign bullet_icon = block.settings[icon_key] %}
+    {% assign bullet_svg = block.settings[svg_key] %}
+    {% assign bullet_text_color = block.settings[color_key] %}
+    {% assign bullet_metafield = product.metafields.custom[mf_key] | default: product.metafields.custom[mf_key_alt] %}
     {% if bullet_text != empty %}
       <div class="selluxe-points">
         {% if bullet_icon.preview_image != blank %}

@@ -34,7 +34,8 @@
   {% endfor %}
 </div>
 
-{% stylesheet %}
+{% comment %} Updated by DK on 2026-12-12: was {% stylesheet %}, which only allows static CSS. These rules use block settings, so they go in a normal <style> tag (Liquid in {% stylesheet %} blocks .zip theme uploads). {% endcomment %}
+<style>
 .product-sales-points {
   display: flex;
   flex-direction: column;
@@ -99,7 +100,7 @@
     font-size: {{ block.settings.mobile_text_size | default: 13 }}px;
   }
 }
-{% endstylesheet %}
+</style>
 
 {% schema %}
 {

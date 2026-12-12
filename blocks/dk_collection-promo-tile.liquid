@@ -7,40 +7,8 @@
   index where this tile should appear (e.g. 1, 10, 15).
 {% endcomment %}
 
-{%- liquid
-  assign block_settings = block.settings
--%}
-
-<a
-  href="{{ block_settings.link | default: '#' }}"
-  class="dk-promo-tile spacing-style {% if block_settings.inherit_color_scheme == false %}color-{{ block_settings.color_scheme }}{% endif %}"
-  style="{% render 'spacing-style', settings: block_settings %}"
-  {{ block.shopify_attributes }}
->
-  <div class="dk-promo-tile__media">
-    {%- if block_settings.image != blank -%}
-      {{
-        block_settings.image
-        | image_url: width: 600
-        | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 25vw, 50vw', widths: '300, 450, 600'
-      }}
-    {%- endif -%}
-    {%- if block_settings.badge_text != blank -%}
-      <span class="dk-promo-tile__badge">{{ block_settings.badge_text }}</span>
-    {%- endif -%}
-  </div>
-  <div class="dk-promo-tile__content">
-    {%- if block_settings.heading != blank -%}
-      <p class="dk-promo-tile__heading">{{ block_settings.heading }}</p>
-    {%- endif -%}
-    {%- if block_settings.subheading != blank -%}
-      <p class="dk-promo-tile__subheading">{{ block_settings.subheading }}</p>
-    {%- endif -%}
-    {%- if block_settings.button_text != blank -%}
-      <span class="dk-promo-tile__button button">{{ block_settings.button_text }}</span>
-    {%- endif -%}
-  </div>
-</a>
+{% comment %} Updated by DK on 2026-12-12: markup moved to snippets/dk_collection-promo-tile.liquid (shared with main-collection) {% endcomment %}
+{% render 'dk_collection-promo-tile', block: block %}
 
 {% stylesheet %}
   .dk-promo-tile {

@@ -9,6 +9,9 @@ This document lists everything added to the Boond theme on top of the base Shopi
 
 Status was checked against the theme files on 7 December 2026.
 
+<!-- Added by DK on 2026-12-12 -->
+> **Installing this theme without the GitHub connection (zip upload or Shopify CLI)?** See [dk_theme-install-guide.md](dk_theme-install-guide.md).
+
 **Status key**
 
 | Status | Meaning |

@@ -76,13 +76,15 @@
         {% capture children %}
           {% for product in collection.products %}
           {%- comment -%}Added by DK on 2026-06-26: interleave promo tiles at their configured grid position{%- endcomment -%}
+          {%- comment -%}Updated by DK on 2026-12-12: compare against the product loop's index (was the promo loop's own index) and render via snippet instead of content_for with variable type/id, which blocked .zip uploads{%- endcomment -%}
+          {% assign product_position = forloop.index %}
           {% for promo_block in promo_tile_blocks %}
-            {% if promo_block.settings.position == forloop.index %}
+            {% if promo_block.settings.position == product_position %}
               <li
                 class="product-grid__item product-grid__item--promo"
                 ref="cards[]"
               >
-                {% content_for 'block', type: promo_block.type, id: promo_block.id %}
+                {% render 'dk_collection-promo-tile', block: promo_block %}
               </li>
             {% endif %}
           {% endfor %}
